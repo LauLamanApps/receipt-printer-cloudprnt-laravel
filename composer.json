@@ -1,0 +1,66 @@
+{
+  "name": "laulamanapps/receipt-printer-cloudprnt-laravel",
+  "description": "Laravel package for the laulamanapps/receipt-printer-cloudprnt Star CloudPRNT server",
+  "type": "library",
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "Laurens Laman",
+      "email": "laurens.laman@llaman.nl"
+    }
+  ],
+  "keywords": [
+    "receipt",
+    "printer",
+    "thermal",
+    "CloudPRNT",
+    "star micronics",
+    "laravel"
+  ],
+  "require": {
+    "php": "^8.2",
+    "illuminate/console": "^11.0|^12.0|^13.0",
+    "illuminate/database": "^11.0|^12.0|^13.0",
+    "illuminate/http": "^11.0|^12.0|^13.0",
+    "illuminate/routing": "^11.0|^12.0|^13.0",
+    "illuminate/support": "^11.0|^12.0|^13.0",
+    "laulamanapps/receipt-printer-cloudprnt": "^1.4",
+    "laulamanapps/receipt-printer-driver-star-micronics": "^1.2",
+    "psr/event-dispatcher": "^1.0"
+  },
+  "require-dev": {
+    "laulamanapps/receipt-printer": "^1.2",
+    "laulamanapps/receipt-printer-laravel": "^1.1",
+    "orchestra/testbench": "^9.0|^10.0|^11.0"
+  },
+  "suggest": {
+    "ext-openssl": "To generate certificates with receipt-printer:cloudprnt:certificate",
+    "laulamanapps/receipt-printer-laravel": "To configure printers with the \"cloudprnt\" transport"
+  },
+  "autoload": {
+    "psr-4": {
+      "LauLamanApps\\ReceiptPrinter\\CloudPrnt\\Laravel\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Tests\\Unit\\LauLamanApps\\ReceiptPrinter\\CloudPrnt\\Laravel\\": "tests/unit/"
+    }
+  },
+  "scripts": {
+    "test": "vendor/bin/phpunit -c ./phpunit.xml",
+    "test-coverage": "vendor/bin/phpunit -c ./phpunit.xml --coverage-html coverage"
+  },
+  "extra": {
+    "branch-alias": {
+      "dev-main": "1.x-dev"
+    },
+    "laravel": {
+      "providers": [
+        "LauLamanApps\\ReceiptPrinter\\CloudPrnt\\Laravel\\CloudPrntServiceProvider"
+      ]
+    }
+  },
+  "minimum-stability": "dev",
+  "prefer-stable": true
+}
